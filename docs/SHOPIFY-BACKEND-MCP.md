@@ -73,6 +73,10 @@ The MCP exposes 37 tools:
 
 `shuug://capabilities` is also an MCP resource. The MCP tool `business_capabilities` maps to HTTP operation `capabilities`; other tool names match their HTTP operation names. Business reads retain the existing live/partial/planned and demo boundaries returned by capabilities.
 
+## Local application feature builds
+
+Run `npm run mcp -- --feature-workspace /absolute/path/to/server.mjs` to connect Shuug to an installed application's MCP feature builder. The application supplies its build request and status schemas. A request returns a job ID that can be reused on retry. Read the job's stage with `feature_build_status`. Applications can also provide `feature_build_show` to open progress on the owner's desktop and `verify_feature_build` to verify a compiled candidate.
+
 ## Connect a client later
 
 Deploy **one workspace with its own private data volume per client**. This implementation is not a shared multi-tenant account system.
